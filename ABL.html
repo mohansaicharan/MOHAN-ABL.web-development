@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderWorld | Travel & Tourism</title>
+
+    <style>
+        /* GLOBAL STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7f6;
+            color: #243b3b;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: #102f35;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #52e0c4;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #52e0c4;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 520px;
+            background:
+                linear-gradient(rgba(0,0,0,0.45),
+                rgba(0,0,0,0.55)),
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 25px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: #52e0c4;
+            color: #102f35;
+            padding: 13px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero a:hover {
+            background: white;
+            transform: translateY(-4px);
+        }
+
+        /* COMMON SECTION */
+        .section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #102f35;
+        }
+
+        .section-description {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #667777;
+        }
+
+        /* DESTINATION GRID */
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        article {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        article:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        article img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: #137c70;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #e58b36;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* TRAVEL INFORMATION GRID */
+        .travel-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .travel-main {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .travel-main h2 {
+            color: #137c70;
+            margin-bottom: 15px;
+        }
+
+        .travel-main p {
+            margin-bottom: 15px;
+        }
+
+        /* ASIDE */
+        aside {
+            background: #dff5ef;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        aside h3 {
+            color: #102f35;
+            margin-bottom: 15px;
+        }
+
+        aside ul {
+            padding-left: 20px;
+        }
+
+        aside li {
+            margin-bottom: 12px;
+        }
+
+        /* WHY CHOOSE US */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            flex: 1 1 200px;
+            background: #102f35;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+        }
+
+        .feature-box h3 {
+            color: #52e0c4;
+            margin-bottom: 10px;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #dff5ef;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .contact h2 {
+            margin-bottom: 15px;
+            color: #102f35;
+        }
+
+        address {
+            font-style: normal;
+            line-height: 2;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #102f35;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* RESPONSIVE MEDIA QUERIES */
+
+        @media (max-width: 900px) {
+            .destination-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .travel-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .destination-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 45px 5%;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+        <div class="header-content">
+            <div class="logo">✈ WanderWorld</div>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#explore">Explore</a>
+                <a href="#features">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Discover The World</h1>
+                <p>
+                    Travel beyond boundaries, experience new cultures
+                    and create unforgettable memories with WanderWorld.
+                </p>
+                <a href="#destinations">Explore Destinations</a>
+            </div>
+        </section>
+
+        <!-- DESTINATIONS -->
+        <section class="section" id="destinations">
+
+            <h2 class="section-title">Popular Destinations</h2>
+            <p class="section-description">
+                Discover beautiful places around the world.
+            </p>
+
+            <div class="destination-grid">
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700"
+                         alt="New York city">
+                    <div class="card-content">
+                        <h3>New York, USA</h3>
+                        <p>Explore amazing skyscrapers, city lights and modern attractions.</p>
+                        <p class="price">Starting from ₹45,000</p>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700"
+                         alt="Paris Eiffel Tower">
+                    <div class="card-content">
+                        <h3>Paris, France</h3>
+                        <p>Experience romantic streets, beautiful architecture and art.</p>
+                        <p class="price">Starting from ₹55,000</p>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=700"
+                         alt="Bali tropical destination">
+                    <div class="card-content">
+                        <h3>Bali, Indonesia</h3>
+                        <p>Enjoy tropical beaches, waterfalls and peaceful landscapes.</p>
+                        <p class="price">Starting from ₹35,000</p>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=700"
+                         alt="Taj Mahal">
+                    <div class="card-content">
+                        <h3>Agra, India</h3>
+                        <p>Discover India's heritage and the beauty of the Taj Mahal.</p>
+                        <p class="price">Starting from ₹8,000</p>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700"
+                         alt="Maldives beach">
+                    <div class="card-content">
+                        <h3>Maldives</h3>
+                        <p>Relax near crystal-clear water and beautiful island resorts.</p>
+                        <p class="price">Starting from ₹40,000</p>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=700"
+                         alt="African safari">
+                    <div class="card-content">
+                        <h3>Africa Safari</h3>
+                        <p>Experience wildlife, nature and exciting outdoor adventures.</p>
+                        <p class="price">Starting from ₹60,000</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- TRAVEL INFORMATION AND ASIDE -->
+        <section class="section" id="explore">
+
+            <h2 class="section-title">Your Journey Starts Here</h2>
+            <p class="section-description">
+                Everything you need for a memorable travel experience.
+            </p>
+
+            <div class="travel-layout">
+
+                <div class="travel-main">
+                    <h2>Explore Without Limits</h2>
+
+                    <p>
+                        WanderWorld is your travel companion for discovering
+                        extraordinary destinations. From peaceful beaches
+                        to beautiful mountains, every journey brings a new
+                        experience.
+                    </p>
+
+                    <p>
+                        We help travellers explore different cultures,
+                        enjoy delicious local food and discover hidden
+                        destinations around the world.
+                    </p>
+
+                    <h2>Travel Tips</h2>
+
+                    <p>
+                        Plan your journey in advance, carry essential
+                        documents, respect local traditions and keep
+                        your belongings safe.
+                    </p>
+                </div>
+
+                <aside>
+                    <h3>Travel Essentials</h3>
+                    <ul>
+                        <li>Passport and identification</li>
+                        <li>Travel insurance</li>
+                        <li>Comfortable clothing</li>
+                        <li>First-aid kit</li>
+                        <li>Camera and charger</li>
+                        <li>Hotel reservations</li>
+                    </ul>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section" id="features">
+
+            <h2 class="section-title">Why Choose WanderWorld?</h2>
+            <p class="section-description">
+                Making every journey comfortable and memorable.
+            </p>
+
+            <div class="features">
+
+                <div class="feature-box">
+                    <h3>🌍 Global Tours</h3>
+                    <p>Explore destinations across the world.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>🏨 Best Hotels</h3>
+                    <p>Find comfortable accommodation.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>✈ Easy Travel</h3>
+                    <p>Enjoy organized travel experiences.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>🎧 24/7 Support</h3>
+                    <p>Get assistance throughout your journey.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+
+            <h2>Let's Plan Your Next Adventure!</h2>
+
+            <p>Contact WanderWorld for more travel information.</p>
+
+            <address>
+                WanderWorld Travel Agency<br>
+                Vijayawada, Andhra Pradesh, India<br>
+                Email: info@wanderworld.com<br>
+                Phone: +91 98765 43210
+            </address>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 WanderWorld Travel & Tourism</p>
+        <p>Explore More | Travel More | Live More</p>
+        <p>Designed with HTML5 and CSS3</p>
+    </footer>
+
+</body>
+</html>
